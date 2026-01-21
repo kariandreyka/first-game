@@ -1,0 +1,68 @@
+[gd_scene load_steps=4 format=3 uid="uid://dw3oovi68bhmp"]
+
+[ext_resource type="PackedScene" uid="uid://c1sx7bic4uhdj" path="res://player.tscn" id="1_73qlo"]
+[ext_resource type="PackedScene" uid="uid://dq3r015sr1uql" path="res://pine_tree.tscn" id="2_hm2c2"]
+[ext_resource type="PackedScene" uid="uid://y38gte5o0xf8" path="res://mob.tscn" id="3_73qlo"]
+
+[node name="Game" type="Node2D"]
+y_sort_enabled = true
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+layer = -1
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer"]
+offset_left = 3.0
+offset_top = -1.0
+offset_right = 2186.0
+offset_bottom = 1498.0
+
+[node name="PineTree" parent="." instance=ExtResource("2_hm2c2")]
+position = Vector2(1185, 209)
+
+[node name="PineTree2" parent="." instance=ExtResource("2_hm2c2")]
+position = Vector2(266, 639)
+
+[node name="PineTree3" parent="." instance=ExtResource("2_hm2c2")]
+position = Vector2(1257, 288)
+
+[node name="PineTree4" parent="." instance=ExtResource("2_hm2c2")]
+position = Vector2(1188, 555)
+
+[node name="PineTree5" parent="." instance=ExtResource("2_hm2c2")]
+position = Vector2(733, 413)
+
+[node name="PineTree6" parent="." instance=ExtResource("2_hm2c2")]
+position = Vector2(1494, 797)
+
+[node name="PineTree7" parent="." instance=ExtResource("2_hm2c2")]
+position = Vector2(1665, 449)
+
+[node name="Player" parent="." instance=ExtResource("1_73qlo")]
+position = Vector2(356, 445)
+
+[node name="Mob" parent="." instance=ExtResource("3_73qlo")]
+position = Vector2(1116, 787)
+
+[node name="Mob2" parent="." instance=ExtResource("3_73qlo")]
+position = Vector2(887, 762)
+
+[node name="Mob3" parent="." instance=ExtResource("3_73qlo")]
+position = Vector2(772, 862)
+
+[node name="Mob4" parent="." instance=ExtResource("3_73qlo")]
+position = Vector2(1557, 959)
+
+[node name="Mob5" parent="." instance=ExtResource("3_73qlo")]
+position = Vector2(1797, 217)
+
+[node name="Mob6" parent="." instance=ExtResource("3_73qlo")]
+position = Vector2(1822, 688)
+
+[node name="Mob7" parent="." instance=ExtResource("3_73qlo")]
+position = Vector2(727, 1142)
+
+[node name="Mob8" parent="." instance=ExtResource("3_73qlo")]
+position = Vector2(1320, 1202)
+
+[node name="Mob9" parent="." instance=ExtResource("3_73qlo")]
+position = Vector2(393, 1033)

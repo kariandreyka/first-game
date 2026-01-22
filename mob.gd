@@ -1,5 +1,9 @@
 extends CharacterBody2D
 
+signal mob_destroyed
+
+const MOB_EXP := 20.0
+
 var health = 3
 
 @onready var player = get_node("/root/Game/Player")
@@ -16,6 +20,7 @@ func take_damage():
 	health -= 1
 	%Slime.play_hurt()
 	if health <= 0:
+		mob_destroyed.emit(MOB_EXP)
 		queue_free()
 		const SMOKE_SCENE = preload("res://smoke_explosion/smoke_explosion.tscn")
 		var smoke = SMOKE_SCENE.instantiate()

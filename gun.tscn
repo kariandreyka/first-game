@@ -17,7 +17,7 @@ shape = SubResource("CircleShape2D_r8ywq")
 [node name="WearponPivot" type="Marker2D" parent="."]
 
 [node name="Pistol" type="Sprite2D" parent="WearponPivot"]
-position = Vector2(97, -14)
+position = Vector2(19, -8)
 texture = ExtResource("1_vk1bi")
 
 [node name="ShootingPoint" type="Marker2D" parent="WearponPivot/Pistol"]

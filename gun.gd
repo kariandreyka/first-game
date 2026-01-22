@@ -8,7 +8,12 @@ func _physics_process(delta: float) -> void:
 
 func shoot():
 	const BULLET = preload("res://bullet.tscn")
+	const MUZZLE_FLASH = preload("res://pistol/muzzle_flash/muzzle_flash.tscn")
 	var new_bullet = BULLET.instantiate()
+	var muzzle_flash = MUZZLE_FLASH.instantiate()
+	
+	%ShootingPoint.add_child(muzzle_flash)
+
 	new_bullet.global_position = %ShootingPoint.global_position
 	new_bullet.global_rotation = %ShootingPoint.global_rotation
 	%ShootingPoint.add_child(new_bullet)

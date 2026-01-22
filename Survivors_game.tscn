@@ -1,11 +1,42 @@
-[gd_scene load_steps=4 format=3 uid="uid://dw3oovi68bhmp"]
+[gd_scene load_steps=7 format=3 uid="uid://dw3oovi68bhmp"]
 
 [ext_resource type="PackedScene" uid="uid://c1sx7bic4uhdj" path="res://player.tscn" id="1_73qlo"]
+[ext_resource type="Script" uid="uid://dlioxh6uq04sj" path="res://survivors_game.gd" id="1_hm2c2"]
 [ext_resource type="PackedScene" uid="uid://dq3r015sr1uql" path="res://pine_tree.tscn" id="2_hm2c2"]
-[ext_resource type="PackedScene" uid="uid://y38gte5o0xf8" path="res://mob.tscn" id="3_73qlo"]
+
+[sub_resource type="Curve2D" id="Curve2D_73qlo"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, -195, -147, 0, 0, 0, 0, 2401, -150, 0, 0, 0, 0, 2404, 1605, 0, 0, 0, 0, -197, 1603, 0, 0, 0, 0, -195, -147)
+}
+point_count = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_73qlo"]
+bg_color = Color(0.9529412, 0.972549, 0.99607843, 0.65882355)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.7176471, 0.1882353, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hm2c2"]
+bg_color = Color(1, 0.8352941, 0, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.7176471, 0.1882353, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
 
 [node name="Game" type="Node2D"]
 y_sort_enabled = true
+script = ExtResource("1_hm2c2")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 layer = -1
@@ -38,31 +69,90 @@ position = Vector2(1494, 797)
 position = Vector2(1665, 449)
 
 [node name="Player" parent="." instance=ExtResource("1_73qlo")]
+unique_name_in_owner = true
 position = Vector2(356, 445)
 
-[node name="Mob" parent="." instance=ExtResource("3_73qlo")]
-position = Vector2(1116, 787)
+[node name="Path2D" type="Path2D" parent="Player"]
+position = Vector2(-373, -440)
+curve = SubResource("Curve2D_73qlo")
 
-[node name="Mob2" parent="." instance=ExtResource("3_73qlo")]
-position = Vector2(887, 762)
+[node name="PathFollow2D" type="PathFollow2D" parent="Player/Path2D"]
+unique_name_in_owner = true
+position = Vector2(-195, -147)
+rotation = -0.0011556235
 
-[node name="Mob3" parent="." instance=ExtResource("3_73qlo")]
-position = Vector2(772, 862)
+[node name="Timer" type="Timer" parent="."]
+wait_time = 0.3
+autostart = true
 
-[node name="Mob4" parent="." instance=ExtResource("3_73qlo")]
-position = Vector2(1557, 959)
+[node name="GameOverScreen" type="CanvasLayer" parent="."]
+unique_name_in_owner = true
+visible = false
 
-[node name="Mob5" parent="." instance=ExtResource("3_73qlo")]
-position = Vector2(1797, 217)
+[node name="ColorRect" type="ColorRect" parent="GameOverScreen"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.15294118, 0.16862746, 0.1882353, 0.6509804)
 
-[node name="Mob6" parent="." instance=ExtResource("3_73qlo")]
-position = Vector2(1822, 688)
+[node name="Label" type="Label" parent="GameOverScreen/ColorRect"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -43.5
+offset_top = -11.5
+offset_right = 43.5
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 107
+text = "Game Over"
 
-[node name="Mob7" parent="." instance=ExtResource("3_73qlo")]
-position = Vector2(727, 1142)
+[node name="LevelInterface" type="CanvasLayer" parent="."]
 
-[node name="Mob8" parent="." instance=ExtResource("3_73qlo")]
-position = Vector2(1320, 1202)
+[node name="HBoxContainer" type="HBoxContainer" parent="LevelInterface"]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -255.5
+offset_right = 255.5
+offset_bottom = 83.0
+grow_horizontal = 2
+size_flags_vertical = 0
 
-[node name="Mob9" parent="." instance=ExtResource("3_73qlo")]
-position = Vector2(393, 1033)
+[node name="CenterContainer" type="CenterContainer" parent="LevelInterface/HBoxContainer"]
+layout_mode = 2
+
+[node name="LevelTextNode" type="Label" parent="LevelInterface/HBoxContainer/CenterContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.7176471, 0.1882353, 1)
+theme_override_font_sizes/font_size = 60
+text = "LvL"
+
+[node name="Margin" type="MarginContainer" parent="LevelInterface/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 10
+
+[node name="CenterContainer2" type="BoxContainer" parent="LevelInterface/HBoxContainer/Margin"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+
+[node name="ExperienceBar" type="ProgressBar" parent="LevelInterface/HBoxContainer/Margin/CenterContainer2"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(400, 30)
+layout_mode = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_73qlo")
+theme_override_styles/fill = SubResource("StyleBoxFlat_hm2c2")
+value = 50.0
+show_percentage = false
+
+[connection signal="health_depleted" from="Player" to="." method="_on_player_health_depleted"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
